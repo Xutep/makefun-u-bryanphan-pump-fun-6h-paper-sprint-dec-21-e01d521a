@@ -142,7 +142,7 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   if (offPeak < 0.9) return null;
   if (cap < 0.015 * SOL) return null;
 
-  const wanted = relax >= 2 ? 0.04 * SOL : 0.08 * SOL;
+  const wanted = relax >= 2 ? 0.04 * SOL : 0.15 * SOL;
   const stake = Math.min(cap, wanted);
   if (stake < 0.02 * SOL) return null;
   const score =
@@ -156,10 +156,10 @@ function exitReason(c: Coin, p: Position, slot: number): boolean {
   if (p.entryPrice > 0 && c.price > p.peak) p.peak = c.price;
   const gain = p.entryPrice > 0 ? c.price / p.entryPrice - 1 : 0;
   const held = slot - p.entrySlot;
-  if (gain >= 0.28) return true;                       // take profit
+  if (gain >= 0.18) return true;                       // take profit
   if (p.peak > p.entryPrice * 1.12 && c.price <= p.peak * 0.88) return true; // trailing
   if (gain <= -0.10) return true;                     // hard stop
-  if (held >= 1000) return true;                      // max hold ~30 min
+  if (held >= 650) return true;                      // max hold ~30 min
   if (held >= 400 && gain >= 0.06) return true;      // lock a modest win
   if (slot - c.lastTradeSlot >= 900 && held >= 300) return true; // went quiet
   if (p.entryReal > 0 && c.realQuote < p.entryReal * 0.55 && held >= 150) return true;
