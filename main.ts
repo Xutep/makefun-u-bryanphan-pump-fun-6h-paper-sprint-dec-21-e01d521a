@@ -3,7 +3,8 @@
 // Idea: most new bonding curves die quietly; the ones that pay first show a
 // burst of distinct buyers lifting the curve well above its launch price
 // without the creator selling. This bot waits for that confirmation (price
-// multiple, recent momentum, buy share, distinct buyers), buys a small fixed
+// multiple, deep real reserves, buy dominance, distinct buyers, and a
+// short-term pause rather than a spike), buys a small fixed
 // stake capped by the harness size limit, then exits on take-profit, a
 // trailing stop, a hard stop, staleness, or a maximum holding time. If the
 // run is getting old and too few distinct coins have been round-tripped for

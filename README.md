@@ -16,9 +16,10 @@ the creator selling. `main.ts` (Node 22, standard library only) speaks
 
 - tracks every coin's reserves, price history, trade counts, distinct
   buyers, and whether the creator has sold;
-- enters only after confirmation: price at least ~1.9x launch, real
-  reserves in a sane band, enough distinct buyers and trades, buy share
-  at least 60%, positive recent momentum, and price near its peak;
+- enters only after confirmation: price at least ~1.8x launch, at
+  least 8 SOL of real reserves, at least 12 distinct buyers and 20
+  trades, buy share at least 72%, price near its peak, and a short-term
+  pause (recent momentum between -18% and +4%) rather than a spike;
 - stakes a small fixed amount, capped by the harness order-size limit,
   with at most five open positions;
 - exits on take-profit, a trailing stop after a strong run, a hard stop,
