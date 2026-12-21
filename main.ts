@@ -125,12 +125,12 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
 
   // Main confirmation bar, loosened only when the guardrail fallback asks.
   const minAge = relax >= 2 ? 5 : 15;
-  const maxAge = relax >= 1 ? 9000 : 3600;
-  const minMultiple = relax >= 2 ? 1.25 : relax === 1 ? 2.6 : 4.2;
-  const minReal = (relax >= 2 ? 1.2 : relax === 1 ? 8 : 18) * SOL;
-  const minBuyers = relax >= 2 ? 4 : relax === 1 ? 8 : 14;
-  const minTrades = relax >= 2 ? 6 : relax === 1 ? 14 : 24;
-  const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.05 : 0.18;
+  const maxAge = relax >= 1 ? 9000 : 700;
+  const minMultiple = relax >= 2 ? 1.1 : relax === 1 ? 1.2 : 1.35;
+  const minReal = (relax >= 2 ? 0.6 : relax === 1 ? 0.8 : 1.2) * SOL;
+  const minBuyers = relax >= 2 ? 2 : relax === 1 ? 3 : 4;
+  const minTrades = relax >= 2 ? 3 : relax === 1 ? 4 : 6;
+  const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.0 : 0.05;
   const minBuyShare = relax >= 2 ? 0.5 : 0.6;
 
   if (age < minAge || age > maxAge) return null;
@@ -140,9 +140,9 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   if (buyShare < minBuyShare) return null;
   if (momentum < minMomentum) return null;
   if (offPeak < 0.9) return null;
-  if (cap < 0.025 * SOL) return null;
+  if (cap < 0.015 * SOL) return null;
 
-  const wanted = relax >= 2 ? 0.04 * SOL : 0.08 * SOL;
+  const wanted = relax >= 2 ? 0.04 * SOL : 0.05 * SOL;
   const stake = Math.min(cap, wanted);
   if (stake < 0.02 * SOL) return null;
   const score =
@@ -156,10 +156,10 @@ function exitReason(c: Coin, p: Position, slot: number): boolean {
   if (p.entryPrice > 0 && c.price > p.peak) p.peak = c.price;
   const gain = p.entryPrice > 0 ? c.price / p.entryPrice - 1 : 0;
   const held = slot - p.entrySlot;
-  if (gain >= 0.35) return true;                       // take profit
+  if (gain >= 0.28) return true;                       // take profit
   if (p.peak > p.entryPrice * 1.22 && c.price <= p.peak * 0.8) return true; // trailing
-  if (gain <= -0.12) return true;                     // hard stop
-  if (held >= 2500) return true;                      // max hold ~30 min
+  if (gain <= -0.16) return true;                     // hard stop
+  if (held >= 1000) return true;                      // max hold ~30 min
   if (held >= 1500 && gain >= 0.08) return true;      // lock a modest win
   if (slot - c.lastTradeSlot >= 900 && held >= 300) return true; // went quiet
   if (p.entryReal > 0 && c.realQuote < p.entryReal * 0.55 && held >= 150) return true;
