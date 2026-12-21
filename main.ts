@@ -142,7 +142,7 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   if (offPeak < 0.9) return null;
   if (cap < 0.015 * SOL) return null;
 
-  const wanted = relax >= 2 ? 0.04 * SOL : 0.15 * SOL;
+  const wanted = relax >= 2 ? 0.04 * SOL : 0.05 * SOL;
   const stake = Math.min(cap, wanted);
   if (stake < 0.02 * SOL) return null;
   const score =
