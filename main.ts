@@ -124,14 +124,14 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   const offPeak = c.peak > 0 ? c.price / c.peak : 1;
 
   // Main confirmation bar, loosened only when the guardrail fallback asks.
-  const minAge = relax >= 2 ? 5 : 15;
-  const maxAge = relax >= 1 ? 9000 : 700;
-  const minMultiple = relax >= 2 ? 1.1 : relax === 1 ? 1.2 : 1.35;
-  const minReal = (relax >= 2 ? 0.6 : relax === 1 ? 0.8 : 1.2) * SOL;
-  const minBuyers = relax >= 2 ? 2 : relax === 1 ? 3 : 4;
-  const minTrades = relax >= 2 ? 3 : relax === 1 ? 4 : 6;
-  const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.0 : 0.05;
-  const minBuyShare = relax >= 2 ? 0.5 : 0.6;
+  const minAge = relax >= 2 ? 5 : 80;
+  const maxAge = relax >= 1 ? 9000 : 3600;
+  const minMultiple = relax >= 2 ? 1.1 : relax === 1 ? 1.4 : 1.8;
+  const minReal = (relax >= 2 ? 0.6 : relax === 1 ? 3 : 8) * SOL;
+  const minBuyers = relax >= 2 ? 2 : relax === 1 ? 6 : 12;
+  const minTrades = relax >= 2 ? 3 : relax === 1 ? 10 : 20;
+  const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.0 : 0.0;
+  const minBuyShare = relax >= 2 ? 0.5 : relax === 1 ? 0.65 : 0.72;
 
   if (age < minAge || age > maxAge) return null;
   if (multiple < minMultiple) return null;
@@ -142,7 +142,7 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   if (offPeak < 0.9) return null;
   if (cap < 0.015 * SOL) return null;
 
-  const wanted = relax >= 2 ? 0.04 * SOL : 0.05 * SOL;
+  const wanted = relax >= 2 ? 0.04 * SOL : 0.08 * SOL;
   const stake = Math.min(cap, wanted);
   if (stake < 0.02 * SOL) return null;
   const score =
