@@ -111,7 +111,7 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   if (c.complete || c.price <= 0 || positions.has(c.mint)) return null;
   if (pendingBuy.has(c.mint) || pendingSell.has(c.mint)) return null;
   if (c.creatorSold) return null;
-  if (c.entries >= 2) return null;
+  if (c.entries >= 1) return null;
   if (slot - c.lastExitSlot < 500) return null;
   if (c.entries === 1 && c.price < c.lastExitPrice * 1.15) return null;
 
@@ -125,12 +125,12 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
 
   // Main confirmation bar, loosened only when the guardrail fallback asks.
   const minAge = relax >= 2 ? 5 : 15;
-  const maxAge = relax >= 1 ? 9000 : 1400;
-  const minMultiple = relax >= 2 ? 1.1 : relax === 1 ? 1.3 : 1.65;
-  const minReal = (relax >= 2 ? 0.6 : relax === 1 ? 1.2 : 2.6) * SOL;
-  const minBuyers = relax >= 2 ? 2 : relax === 1 ? 4 : 8;
-  const minTrades = relax >= 2 ? 3 : relax === 1 ? 6 : 12;
-  const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.02 : 0.12;
+  const maxAge = relax >= 1 ? 9000 : 700;
+  const minMultiple = relax >= 2 ? 1.1 : relax === 1 ? 1.2 : 1.35;
+  const minReal = (relax >= 2 ? 0.6 : relax === 1 ? 0.8 : 1.2) * SOL;
+  const minBuyers = relax >= 2 ? 2 : relax === 1 ? 3 : 4;
+  const minTrades = relax >= 2 ? 3 : relax === 1 ? 4 : 6;
+  const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.0 : 0.05;
   const minBuyShare = relax >= 2 ? 0.5 : 0.6;
 
   if (age < minAge || age > maxAge) return null;
