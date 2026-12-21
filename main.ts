@@ -130,7 +130,7 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   const minReal = (relax >= 2 ? 0.6 : relax === 1 ? 3 : 8) * SOL;
   const minBuyers = relax >= 2 ? 2 : relax === 1 ? 6 : 12;
   const minTrades = relax >= 2 ? 3 : relax === 1 ? 10 : 20;
-  const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.02 : 0.08;
+  const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? -0.05 : -0.18;
   const minBuyShare = relax >= 2 ? 0.5 : relax === 1 ? 0.65 : 0.72;
 
   if (age < minAge || age > maxAge) return null;
@@ -139,6 +139,7 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   if (c.buyers.size < minBuyers || c.trades < minTrades) return null;
   if (buyShare < minBuyShare) return null;
   if (momentum < minMomentum) return null;
+  if (relax === 0 && momentum > 0.04) return null; // buy the pause, not the spike
   if (offPeak < 0.9) return null;
   if (cap < 0.015 * SOL) return null;
 
