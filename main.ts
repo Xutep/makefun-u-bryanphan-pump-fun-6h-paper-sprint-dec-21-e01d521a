@@ -156,11 +156,11 @@ function exitReason(c: Coin, p: Position, slot: number): boolean {
   if (p.entryPrice > 0 && c.price > p.peak) p.peak = c.price;
   const gain = p.entryPrice > 0 ? c.price / p.entryPrice - 1 : 0;
   const held = slot - p.entrySlot;
-  if (gain >= 0.28) return true;                       // take profit
-  if (p.peak > p.entryPrice * 1.22 && c.price <= p.peak * 0.8) return true; // trailing
-  if (gain <= -0.16) return true;                     // hard stop
-  if (held >= 1000) return true;                      // max hold ~30 min
-  if (held >= 1500 && gain >= 0.08) return true;      // lock a modest win
+  if (gain >= 0.65) return true;                       // take profit
+  if (p.peak > p.entryPrice * 1.3 && c.price <= p.peak * 0.78) return true; // trailing
+  if (gain <= -0.12) return true;                     // hard stop
+  if (held >= 1800) return true;                      // max hold ~30 min
+  if (held >= 1200 && gain >= 0.15) return true;      // lock a modest win
   if (slot - c.lastTradeSlot >= 900 && held >= 300) return true; // went quiet
   if (p.entryReal > 0 && c.realQuote < p.entryReal * 0.55 && held >= 150) return true;
   if (p.fallback && held >= 600) return true;          // guardrail round trip
