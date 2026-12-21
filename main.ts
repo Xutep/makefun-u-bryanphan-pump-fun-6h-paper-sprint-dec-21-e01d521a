@@ -126,8 +126,8 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   // Main confirmation bar, loosened only when the guardrail fallback asks.
   const minAge = relax >= 2 ? 5 : 15;
   const maxAge = relax >= 1 ? 9000 : 3600;
-  const minMultiple = relax >= 2 ? 1.25 : relax === 1 ? 1.8 : 2.6;
-  const minReal = (relax >= 2 ? 1.2 : relax === 1 ? 2.5 : 4) * SOL;
+  const minMultiple = relax >= 2 ? 1.25 : relax === 1 ? 2.6 : 4.2;
+  const minReal = (relax >= 2 ? 1.2 : relax === 1 ? 8 : 18) * SOL;
   const minBuyers = relax >= 2 ? 4 : relax === 1 ? 8 : 14;
   const minTrades = relax >= 2 ? 6 : relax === 1 ? 14 : 24;
   const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.05 : 0.18;
