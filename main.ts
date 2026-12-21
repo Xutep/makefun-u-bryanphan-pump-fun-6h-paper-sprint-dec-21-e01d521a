@@ -127,11 +127,11 @@ function entryCandidate(c: Coin, slot: number, relax: number): Candidate | null 
   const minAge = relax >= 2 ? 5 : 80;
   const maxAge = relax >= 1 ? 9000 : 3600;
   const minMultiple = relax >= 2 ? 1.1 : relax === 1 ? 1.4 : 1.8;
-  const minReal = (relax >= 2 ? 0.6 : relax === 1 ? 4 : 10) * SOL;
+  const minReal = (relax >= 2 ? 0.6 : relax === 1 ? 3 : 8) * SOL;
   const minBuyers = relax >= 2 ? 2 : relax === 1 ? 6 : 12;
   const minTrades = relax >= 2 ? 3 : relax === 1 ? 10 : 20;
   const minMomentum = relax >= 2 ? -0.05 : relax === 1 ? 0.0 : 0.0;
-  const minBuyShare = relax >= 2 ? 0.5 : relax === 1 ? 0.68 : 0.78;
+  const minBuyShare = relax >= 2 ? 0.5 : relax === 1 ? 0.65 : 0.72;
 
   if (age < minAge || age > maxAge) return null;
   if (multiple < minMultiple) return null;
@@ -156,10 +156,10 @@ function exitReason(c: Coin, p: Position, slot: number): boolean {
   if (p.entryPrice > 0 && c.price > p.peak) p.peak = c.price;
   const gain = p.entryPrice > 0 ? c.price / p.entryPrice - 1 : 0;
   const held = slot - p.entrySlot;
-  if (gain >= 0.18) return true;                       // take profit
+  if (gain >= 0.28) return true;                       // take profit
   if (p.peak > p.entryPrice * 1.12 && c.price <= p.peak * 0.88) return true; // trailing
   if (gain <= -0.10) return true;                     // hard stop
-  if (held >= 650) return true;                      // max hold ~30 min
+  if (held >= 1000) return true;                      // max hold ~30 min
   if (held >= 400 && gain >= 0.06) return true;      // lock a modest win
   if (slot - c.lastTradeSlot >= 900 && held >= 300) return true; // went quiet
   if (p.entryReal > 0 && c.realQuote < p.entryReal * 0.55 && held >= 150) return true;
